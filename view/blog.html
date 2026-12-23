@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title><?= uh($blog['blogTitle']) ?> Twinkle's blog</title>
+    <link rel="stylesheet" href="css/main.css?v=20261223r9">
+</head>
+<body>
+<header class="topbar">
+    <a href="index.php" class="logo"><img class="logo-icon" src="images/twinkle-mascot.png" alt="">Twinkle's blog</a>
+    <nav>
+        <a href="index.php">首页</a>
+        <a href="publish.php">写博客</a>
+        <?php if (userIsLogin()): ?>
+        <a href="profile.php" class="nav-user"><?= uh(userCurrent()['userID']) ?></a>
+        <a href="logout.php">退出</a>
+        <?php else: ?>
+        <a href="login.php">登录</a>
+        <a href="register.php">注册</a>
+        <?php endif; ?>
+    </nav>
+</header>
+
+<div class="container">
+    <?php if ($flash): ?><div class="alert alert-<?= uh($flash['type']) ?>"><?= uh($flash['msg']) ?></div><?php endif; ?>
+
+    <article class="card">
+        <h1><?= uh($blog['blogTitle']) ?></h1>
+        <div class="meta">
+            <span class="tag"><?= uh($blog['cName']) ?></span>
+            <span>作者：<?= uh($blog['userID']) ?></span>
+            <span>🕒 <?= $blog['blogDate'] ?></span>
+            <span>👁 <?= $blog['blogViews'] + 1 ?></span>
+        </div>
+
+        <?php if ($blog['blogVideoUrl']): ?>
+        <video class="cover cover-video" src="upload/video/<?= uh($blog['blogVideoUrl']) ?>" <?= $blog['blogPicUrl'] ? 'poster="upload/cover/' . uh($blog['blogPicUrl']) . '"' : '' ?> controls preload="metadata" playsinline></video>
+        <?php elseif ($blog['blogPicUrl']): ?>
+        <img class="cover" src="upload/cover/<?= uh($blog['blogPicUrl']) ?>" alt="封面">
+        <?php endif; ?>
+
+        <div class="detail-content"><?= nl2br(uh($blog['blogContent'])) ?></div>
+
+        <?php if ($blog['fileUrl']): ?>
+        <div class="attachment-card">
+            📎 附件：
+            <a href="download.php?id=<?= $blog['blogID'] ?>"><?= uh($blog['fileName'] ? $blog['fileName'] : $blog['fileUrl']) ?></a>
+            <span class="muted">（已下载 <?= $blog['downloads'] ?> 次，需登录）</span>
+        </div>
+        <?php endif; ?>
+
+        <button class="like-btn <?= $liked ? 'active' : '' ?>" data-id="<?= $blog['blogID'] ?>">
+            ❤ 点赞 <span id="likeNum"><?= $blog['blogLikes'] ?></span>
+        </button>
+    </article>
+
+    <section class="card">
+        <h3>评论（<?= count($comments) ?>）</h3>
+        <?php if (userIsLogin()): ?>
+        <form method="post" action="blog.php?id=<?= $blog['blogID'] ?>" class="comment-form">
+                <textarea name="content" rows="3" maxlength="500" required placeholder="写下你的评论..."></textarea>
+            <button type="submit">发表评论</button>
+        </form>
+        <?php else: ?>
+        <p class="muted"><a href="login.php">登录</a> 后即可发表评论</p>
+        <?php endif; ?>
+
+        <?php if (!$comments): ?><p class="muted">还没有评论，快来抢沙发吧~</p><?php endif; ?>
+
+        <?php foreach ($comments as $cm): ?>
+        <div class="comment-item">
+            <div><strong><?= uh($cm['userID']) ?></strong> <span class="muted"><?= $cm['addTime'] ?></span></div>
+            <div class="comment-body"><?= nl2br(uh($cm['content'])) ?></div>
+        </div>
+        <?php endforeach; ?>
+    </section>
+</div>
+<script src="js/main.js?v=20261223r9"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>评论管理</title>
+    <link rel="stylesheet" href="css/admin.css?v=20261223r8">
+    <style>
+        .comment-table {
+            table-layout: fixed;
+        }
+        .comment-table th,
+        .comment-table td {
+            padding: 10px 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+    <h3 class="page-title">评论管理</h3>
+
+    <table class="table comment-table">
+        <colgroup>
+            <col style="width: 5%;">
+            <col style="width: 22%;">
+            <col style="width: 10%;">
+            <col style="width: 29%;">
+            <col style="width: 8%;">
+            <col style="width: 14%;">
+            <col style="width: 12%;">
+        </colgroup>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>所属博客</th>
+            <th>评论人</th>
+            <th>内容</th>
+            <th>状态</th>
+            <th>时间</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php if (!$rows): ?>
+        <tr><td colspan="7">暂无评论</td></tr>
+        <?php endif; ?>
+
+        <?php foreach ($rows as $v): ?>
+        <tr>
+            <td class="nowrap"><?= $v['id'] ?></td>
+            <td class="wrap-cell">
+                <?= !empty($v['blogTitle']) ? ah($v['blogTitle']) : '<span class="muted">（博客已删除）</span>' ?>
+            </td>
+            <td class="nowrap"><?= ah($v['userID']) ?></td>
+            <td class="wrap-cell"><?= nl2br(ah($v['content'])) ?></td>
+            <td class="nowrap"><?= $v['status'] ? '正常' : '已隐藏' ?></td>
+            <td class="nowrap"><?= $v['addTime'] ?></td>
+            <td class="nowrap">
+                <?php if ($v['status']): ?>
+                <a class="btn btn-sm btn-warn" href="commentList.php?act=hide&id=<?= $v['id'] ?>">隐藏</a>
+                <?php else: ?>
+                <a class="btn btn-sm" href="commentList.php?act=show&id=<?= $v['id'] ?>">恢复</a>
+                <?php endif; ?>
+                <a class="btn btn-sm btn-danger"
+                   href="commentList.php?act=del&id=<?= $v['id'] ?>"
+                   onclick="return confirm('确定删除？')">删除</a>
+            </td>
+        </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

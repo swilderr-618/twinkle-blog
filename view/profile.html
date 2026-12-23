@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>个人中心</title>
+    <link rel="stylesheet" href="css/main.css?v=20261223r9">
+</head>
+<body>
+<header class="topbar">
+    <a href="index.php" class="logo"><img class="logo-icon" src="images/twinkle-mascot.png" alt="">Twinkle's blog</a>
+    <nav>
+        <a href="index.php">首页</a>
+        <a href="publish.php">写博客</a>
+        <a href="profile.php" class="nav-user"> <?= uh(userCurrent()['userID']) ?></a>
+        <a href="logout.php">退出</a>
+    </nav>
+</header>
+<div class="container">
+    <?php if ($flash): ?><div class="alert alert-success"><?= uh($flash['msg']) ?></div><?php endif; ?>
+    <div class="card profile-card">
+        <h2>修改账号与密码</h2>
+        <?php if (!empty($error)): ?><div class="alert alert-danger"><?= uh($error) ?></div><?php endif; ?>
+        <form method="post" action="profile.php">
+            <div class="form-group"><label>当前账号</label><input type="text" value="<?= uh(userCurrent()['userID']) ?>" disabled></div>
+            <div class="form-group"><label>当前密码 <span class="req">*</span></label><input type="password" name="curPwd" required></div>
+            <div class="form-group"><label>新账号（留空不改）</label><input type="text" name="newUserID" maxlength="20"></div>
+            <div class="form-group"><label>新密码（留空不改）</label><input type="password" name="newPwd"></div>
+            <div class="form-group"><label>确认新密码</label><input type="password" name="newPwd2"></div>
+            <button type="submit">保存修改</button>
+            <a class="btn btn-secondary" href="index.php">返回</a>
+        </form>
+    </div>
+</div>
+<script src="js/main.js?v=20261223r9"></script>
+</body>
+</html>

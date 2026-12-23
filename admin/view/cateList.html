@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"><title>查看分类</title>
+    <link rel="stylesheet" href="css/admin.css?v=20261223r8">
+</head>
+<body>
+<div class="page-wrap">
+    <h3 class="page-title">查看分类</h3>
+    <div class="filter-bar"><a class="btn" href="cateAdd.php">➕ 添加分类</a></div>
+    <table class="table">
+        <thead><tr><th>编号</th><th>类别名称</th><th>添加时间</th><th>操作</th></tr></thead>
+        <tbody>
+        <?php foreach ($cateArr as $v): ?>
+        <tr>
+            <td><?= $v['id'] ?></td>
+            <td><?= $v['cNameDisplay'] ?></td>
+            <td><?= $v['addTime'] ?></td>
+            <td>
+                <a class="btn btn-sm" href="cateEdit.php?id=<?= $v['id'] ?>">编辑</a>
+                <a class="btn btn-sm btn-danger" href="cateDel.php?id=<?= $v['id'] ?>" onclick="return confirm('确定删除？')">删除</a>
+            </td>
+        </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

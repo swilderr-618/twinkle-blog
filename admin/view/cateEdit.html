@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>编辑分类</title><link rel="stylesheet" href="css/admin.css?v=20261223r8"></head>
+<body>
+<div class="page-wrap">
+    <h3 class="page-title">编辑分类</h3>
+    <div class="form-card">
+        <?php if (!empty($error)): ?><div class="alert alert-danger"><?= ah($error) ?></div><?php endif; ?>
+        <form method="post" action="cateEdit.php?id=<?= $id ?>">
+            <div class="form-row"><label>上级分类</label>
+                <select name="pid">
+                    <option value="0" <?= (int)$cur['pid'] === 0 ? 'selected' : '' ?>>顶级分类</option>
+                    <?php foreach ($cateArr as $v): ?>
+                    <option value="<?= $v['id'] ?>" <?= (int)$cur['pid'] === (int)$v['id'] ? 'selected' : '' ?>><?= $v['cNameDisplay'] ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="form-row"><label>分类名称</label><input type="text" name="cName" value="<?= ah($cur['cName']) ?>" required></div>
+            <button class="btn" type="submit">保存修改</button>
+            <a class="btn btn-gray" href="cateList.php">返回</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

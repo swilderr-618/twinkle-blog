@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Twinkle's blog</title>
+    <link rel="stylesheet" href="css/main.css?v=20261223r9">
+</head>
+<body>
+<header class="topbar">
+    <a href="index.php" class="logo"><img class="logo-icon" src="images/twinkle-mascot.png" alt="">Twinkle's blog</a>
+    <nav>
+        <a href="index.php">首页</a>
+        <a href="publish.php">写博客</a>
+        <?php if (userIsLogin()): ?>
+        <a href="profile.php" class="nav-user"><?= uh(userCurrent()['userID']) ?></a>
+        <a href="logout.php">退出</a>
+        <?php else: ?>
+        <a href="login.php">登录</a>
+        <a href="register.php">注册</a>
+        <?php endif; ?>
+        <a href="admin/login.php">管理后台</a>
+    </nav>
+</header>
+
+<div class="container">
+    <?php if ($flash): ?>
+    <div class="alert alert-<?= uh($flash['type']) ?>"><?= uh($flash['msg']) ?></div>
+    <?php endif; ?>
+
+    <div class="layout">
+        <main class="main-col">
+            <form class="search-bar" method="get" action="index.php">
+                <input type="text" name="kw" placeholder="搜索博客标题或摘要..." value="<?= uh($kw) ?>">
+                <?php if ($cid): ?><input type="hidden" name="cid" value="<?= $cid ?>"><?php endif; ?>
+                <button type="submit">搜索</button>
+            </form>
+
+            <?php if (!$blogs): ?><div class="card"><p class="muted">暂无符合条件的博客</p></div><?php endif; ?>
+
+            <?php foreach ($blogs as $b): ?>
+            <article class="card">
+                <?php if ($b['blogVideoUrl']): ?>
+                <video class="cover cover-video" src="upload/video/<?= uh($b['blogVideoUrl']) ?>" controls preload="metadata" playsinline></video>
+                <?php elseif ($b['blogPicUrl']): ?>
+                <img class="cover" src="upload/cover/<?= uh($b['blogPicUrl']) ?>" alt="">
+                <?php endif; ?>
+                <h3><a href="blog.php?id=<?= $b['blogID'] ?>"><?= uh($b['blogTitle']) ?></a></h3>
+                <p><?= uh(mb_substr($b['blogDesc'] ? $b['blogDesc'] : strip_tags($b['blogContent']), 0, 100, 'UTF-8')) ?></p>
+                <div class="meta">
+                    <span class="tag"><?= uh($b['cName']) ?></span>
+                    <span>作者：<?= uh($b['userID']) ?></span>
+                    <span>👁 <?= $b['blogViews'] ?></span>
+                    <span>❤ <?= $b['blogLikes'] ?></span>
+                    <span>🕒 <?= $b['blogDate'] ?></span>
+                </div>
+            </article>
+            <?php endforeach; ?>
+
+            <?= $pageHtml ?>
+        </main>
+
+        <aside class="side-col">
+            <div class="card">
+                <h3>博客分类</h3>
+                <ul class="cate-list">
+                    <li><a class="<?= $cid === 0 ? 'active' : '' ?>" href="index.php">全部</a></li>
+                    <?php foreach ($cateArr as $c): ?>
+                    <li>
+                        <a class="<?= $cid === (int)$c['id'] ? 'active' : '' ?>" href="index.php?cid=<?= $c['id'] ?>">
+                            <?= $c['cNameDisplay'] ?>
+                        </a>
+                    </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</div>
+<script src="js/main.js?v=20261223r9"></script>
+</body>
+</html>

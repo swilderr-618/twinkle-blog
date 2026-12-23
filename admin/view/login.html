@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Twinkle's admin — 登录</title>
+    <script>
+        if (localStorage.getItem('twinkle_theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+    <link rel="stylesheet" href="css/admin.css?v=20261223r8">
+</head>
+<body>
+<div class="admin-login-wrap">
+    <div class="admin-login-box">
+        <h3>Twinkle's admin</h3>
+        <?php if (!empty($error)): ?>
+        <div class="alert alert-danger"><?= ah($error) ?></div>
+        <?php endif; ?>
+        <form method="post" action="login.php">
+            <input type="text" name="userID" placeholder="管理员账号" required>
+            <input type="password" name="userPwd" placeholder="密码" required>
+            <div class="captcha-row">
+                <input type="text" name="code" placeholder="验证码" maxlength="4" required>
+                <img src="admin_code.php?t=<?= time() ?>" onclick="this.src='admin_code.php?t='+Date.now()" alt="验证码">
+            </div>
+            <button type="submit">登 录</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

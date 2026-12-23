@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>用户上传文件管理</title>
+    <link rel="stylesheet" href="css/admin.css?v=20261223r8">
+    <style>
+        .file-table {
+            table-layout: fixed;
+        }
+        .file-table th,
+        .file-table td {
+            padding: 9px 7px;
+            font-size: 12px;
+            word-break: break-all;
+        }
+        .file-table td.nowrap {
+            white-space: nowrap;
+            word-break: normal;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+    <h3 class="page-title">用户上传文件管理</h3>
+
+    <form method="get" class="filter-bar">
+        <input type="text" name="kw" placeholder="博客标题 / 文件名 / 作者账号" value="<?= ah($kw) ?>">
+        <button class="btn btn-sm" type="submit">搜索</button>
+    </form>
+
+    <table class="table file-table">
+        <thead>
+        <tr>
+            <th style="width:4%;">ID</th>
+            <th style="width:11%;">所属博客</th>
+            <th style="width:6%;">作者</th>
+            <th style="width:14%;">原始文件名</th>
+            <th style="width:17%;">保存文件名</th>
+            <th style="width:7%;">大小</th>
+            <th style="width:6%;">下载次数</th>
+            <th style="width:7%;">状态</th>
+            <th style="width:14%;">上传时间</th>
+            <th style="width:14%;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php if (!$rows): ?>
+        <tr><td colspan="10">暂无用户上传的附件</td></tr>
+        <?php endif; ?>
+
+        <?php foreach ($rows as $v): ?>
+        <tr>
+            <td class="nowrap"><?= $v['blogID'] ?></td>
+            <td><?= ah($v['blogTitle']) ?></td>
+            <td class="nowrap"><?= ah($v['userID']) ?></td>
+            <td><?= ah($v['fileName']) ?></td>
+            <td><?= ah($v['fileUrl']) ?></td>
+            <td class="nowrap"><?= round($v['fileSize'] / 1024, 2) ?> KB</td>
+            <td class="nowrap"><?= $v['downloads'] ?></td>
+            <td class="nowrap">
+                    <span class="status status-<?= (int)$v['status'] ?>">
+                        <?= $statusText[$v['status']] ?>
+                    </span>
+            </td>
+            <td class="nowrap"><?= $v['blogDate'] ?></td>
+            <td class="nowrap">
+                <?php if ($v['fileExist']): ?>
+                <a class="btn btn-sm"
+                   href="fileDownload.php?type=user&id=<?= $v['blogID'] ?>">下载</a>
+                <?php else: ?>
+                <span class="muted">文件丢失</span>
+                <?php endif; ?>
+                <a class="btn btn-sm btn-danger"
+                   href="userFileList.php?act=del&id=<?= $v['blogID'] ?>"
+                   onclick="return confirm('确定删除该附件文件？')">删除</a>
+            </td>
+        </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+
+    <?= $pageHtml ?>
+</div>
+</body>
+</html>

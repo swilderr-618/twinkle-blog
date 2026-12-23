@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>用户注册 - Twinkle's blog</title>
+    <link rel="stylesheet" href="css/main.css?v=20261223r9">
+</head>
+<body class="login-body">
+<div class="login-page">
+    <div class="login-visual" role="img" aria-label="Twinkle 插画">
+        <div class="login-brand">
+            <img class="login-brand-wordmark" src="images/twinkle-wordmark.svg" alt="Twinkle's blog">
+        </div>
+    </div>
+    <div class="login-panel">
+        <div class="login-box">
+            <h3>用户注册</h3>
+            <?php if (!empty($error)): ?><div class="alert alert-danger"><?= uh($error) ?></div><?php endif; ?>
+            <form method="post" action="register.php">
+                <input type="text" name="userID" placeholder="账号" required>
+                <input type="password" name="userPwd" placeholder="密码" required>
+                <input type="password" name="userPwd2" placeholder="确认密码" required>
+                <div class="captcha-row">
+                    <input type="text" name="code" placeholder="验证码" maxlength="4" required>
+                    <img src="user_code.php?t=<?= time() ?>" onclick="this.src='user_code.php?t='+Date.now()" alt="验证码">
+                </div>
+                <button type="submit">注 册</button>
+            </form>
+            <p class="login-footer">已有账号？<a href="login.php">去登录</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
