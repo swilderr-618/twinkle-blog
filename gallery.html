@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全部界面截图 · Twinkle's Blog</title>
+<style>
+:root{--brand:#963126;--cream:#FEF8DF;--paper:#fffdf6;--brown:#573716;--muted:#7b6654;--line:#e8d9b4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--cream);color:var(--brown);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.header{background:rgba(254,248,223,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.header-in{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--brand)}
+.brand img{height:36px}
+.back{font-size:14px;font-weight:700;color:var(--brand);background:var(--paper);border:1px solid var(--line);padding:7px 16px;border-radius:999px}
+main{max-width:1180px;margin:auto;padding:36px 24px}
+h1{font-size:32px;color:var(--brand);margin-bottom:8px}
+.sub{color:var(--muted);font-size:15px;margin-bottom:32px}
+h2{font-size:22px;margin:34px 0 18px;padding-left:12px;border-left:4px solid var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s}
+.item:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(87,55,22,.12)}
+.item img{width:100%;display:block;background:#f3e6bf}
+.item div{padding:12px 16px;font-size:14px;font-weight:600}
+.lightbox{position:fixed;inset:0;background:rgba(30,18,12,.9);display:none;align-items:center;justify-content:center;z-index:99;padding:24px;cursor:zoom-out}
+.lightbox.show{display:flex}
+.lightbox img{max-width:96%;max-height:92%;border-radius:8px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-in">
+  <a class="brand" href="index.html"><img src="images/twinkle-wordmark.svg" alt="Twinkle's blog"> <span>界面截图集</span></a>
+  <a class="back" href="index.html">← 返回首页</a>
+</div></header>
+<main>
+  <h1>真实界面截图集</h1>
+  <p class="sub">以下 15 张截图均来自本地运行的 Twinkle's Blog，点击任意图片可放大查看。</p>
+  <h2>用户端</h2>
+  <div class="grid">
+    <div class="item" data-zoom><img src="shots/shot_home.png" alt="首页"><div>首页 · 分类与博客列表</div></div>
+    <div class="item" data-zoom><img src="shots/shot_login.png" alt="用户登录"><div>用户登录 · 6:4 分栏与插画</div></div>
+    <div class="item" data-zoom><img src="shots/shot_register.png" alt="用户注册"><div>用户注册</div></div>
+    <div class="item" data-zoom><img src="shots/shot_publish.png" alt="发布博客"><div>发布博客 · 图片/视频上传</div></div>
+    <div class="item" data-zoom><img src="shots/shot_detail.png" alt="博客详情"><div>博客详情</div></div>
+    <div class="item" data-zoom><img src="shots/shot_detail_comments.png" alt="评论与点赞"><div>评论区与点赞</div></div>
+    <div class="item" data-zoom><img src="shots/shot_detail_full.png" alt="完整详情页"><div>完整详情页长图</div></div>
+    <div class="item" data-zoom><img src="shots/shot_profile.png" alt="个人中心"><div>个人中心</div></div>
+  </div>
+  <h2>管理员端</h2>
+  <div class="grid">
+    <div class="item" data-zoom><img src="shots/shot_admin_login.png" alt="后台登录"><div>管理员登录</div></div>
+    <div class="item" data-zoom><img src="shots/shot_admin_blog.png" alt="博客审核"><div>博客审核列表</div></div>
+    <div class="item" data-zoom><img src="shots/shot_admin_cate.png" alt="分类管理"><div>分类管理</div></div>
+    <div class="item" data-zoom><img src="shots/shot_admin_comment.png" alt="评论管理"><div>评论管理</div></div>
+    <div class="item" data-zoom><img src="shots/shot_admin_user.png" alt="用户管理"><div>用户管理</div></div>
+    <div class="item" data-zoom><img src="shots/shot_admin_userfile.png" alt="用户文件"><div>用户文件列表</div></div>
+    <div class="item" data-zoom><img src="shots/shot_admin_filelib.png" alt="文件库"><div>文件库</div></div>
+  </div>
+</main>
+<div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt="放大预览"></div>
+<script>
+const lb=document.getElementById('lightbox'),lbi=document.getElementById('lightbox-img');
+document.querySelectorAll('[data-zoom]').forEach(el=>el.addEventListener('click',()=>{
+  const img=el.querySelector('img');lbi.src=img.src;lb.classList.add('show');
+}));
+lb.addEventListener('click',()=>lb.classList.remove('show'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('show');});
+</script>
+</body>
+</html>
